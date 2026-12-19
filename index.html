@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Priyanshu Mallick — Software Development Engineer, Mobile &amp; Full-Stack. Bengaluru, India. Ticketing, NFC check-in, Flutter and web development.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0A0B12">
+<title>ADMIT ONE — Priyanshu Mallick</title>
+<script>
+(() => { let saved; try { saved = localStorage.getItem('profile-theme'); } catch {} document.documentElement.dataset.theme = ['dark','light'].includes(saved) ? saved : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Unbounded:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* 1. Stock, ink and print tokens */
+:root { color-scheme: light; --bg:#F1ECE2; --stock:#e7e0d2; --ink:#16140F; --muted:#4d463c; --stat-ink:var(--ink); --line:#16140f30; --accent:#FF5A1F; --shadow:#38302628; --foil-opacity:.12; }
+:root[data-theme="dark"] { color-scheme:dark; --bg:#0A0B12; --stock:#14161F; --ink:#EDEAE3; --muted:#b4b5bd; --stat-ink:var(--accent); --line:#edeae32c; --shadow:#0009; --foil-opacity:.16; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:Arial,Helvetica,sans-serif; -webkit-font-smoothing:antialiased; }
+body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:-1; background-image:radial-gradient(var(--line) .7px,transparent .7px); background-size:18px 18px; opacity:.45; }
+body::after { content:''; position:fixed; inset:0; pointer-events:none; z-index:8; opacity:.02; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h160v160H0z' filter='url(%23n)'/%3E%3C/svg%3E"); }
+a { color:inherit; text-decoration:none; } button { font:inherit; color:inherit; cursor:pointer; } button,a { -webkit-tap-highlight-color:transparent; } button:disabled { cursor:wait; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:5px; }
+.mono,dt,.label { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:400; } .label,dt { text-transform:uppercase; color:var(--muted); }
+svg { fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; width:19px; height:19px; flex-shrink:0; }
+.page { width:min(1320px,100%); margin:auto; padding:32px 48px 24px; }
+.header,.page-footer { display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.brand { min-height:44px; font-family:'Unbounded',Arial,sans-serif; font-size:15px; font-weight:800; display:flex; gap:11px; align-items:center; }
+.brand-mark { width:19px; height:25px; background:var(--accent); transform:rotate(12deg); clip-path:polygon(0 0,100% 0,100% 40%,85% 50%,100% 60%,100% 100%,0 100%,0 60%,15% 50%,0 40%); }
+.header-right { display:flex; gap:16px; align-items:center; } .header-right .label { font-size:10px; }
+/* 2. A tiny horizon, with the sun and moon moving across it. */
+.theme-toggle { width:84px; height:44px; border:1px solid var(--line); border-radius:24px; padding:4px; background:var(--stock); box-shadow:inset 0 1px 3px #0002; }
+.horizon { display:block; position:relative; height:32px; overflow:hidden; border-radius:20px; background:#252d50; isolation:isolate; }
+.day-sky { position:absolute; inset:0; background:linear-gradient(#efad78,#ffdfa5); opacity:1; transition:opacity .7s; }
+.horizon::after { content:''; position:absolute; left:0; right:0; bottom:0; height:11px; border-top:1px solid #ffffff60; background:#1c2030; z-index:3; }
+.sun,.moon { position:absolute; width:13px; height:13px; left:31px; top:6px; border-radius:50%; transition:transform .85s cubic-bezier(.25,1.4,.35,1); }
+.sun { background:#fff2c7; transform:translateY(0); }
+.moon { background:#f4f1df; transform:translateY(30px) rotate(-45deg); }
+.moon::after { content:''; position:absolute; width:12px; height:12px; border-radius:50%; background:#252d50; left:4px; top:-3px; }
+.stars { position:absolute; inset:0; opacity:0; transition:opacity .5s; }
+.stars i { position:absolute; background:#fff; width:2px; height:2px; border-radius:50%; top:7px; left:15px; animation:twinkle 3s ease-in-out infinite alternate; }
+.stars i:nth-child(2) { left:56px; top:12px; animation-delay:-1s; } .stars i:nth-child(3) { left:64px; top:5px; animation-delay:-2s; }
+[data-theme="dark"] .day-sky { opacity:0; } [data-theme="dark"] .sun { transform:translateY(30px) rotate(45deg); } [data-theme="dark"] .moon { transform:translateY(0); } [data-theme="dark"] .stars { opacity:1; }
+.theme-toggle:hover .horizon { transform:scale(1.04); } .horizon { transition:transform .3s; }
+main { min-height:calc(100svh - 134px); display:grid; align-content:center; padding:54px 0; }
+.intro { margin:0 auto 26px; width:min(1080px,100%); }
+.intro p { margin:0; font-size:12px; }
+.stage { width:min(1080px,100%); margin:auto; perspective:1600px; }
+.tilt { --mx:50%; --my:50%; --angle:120deg; transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .55s cubic-bezier(.2,.8,.2,1); }
+.ticket { display:grid; grid-template-columns:minmax(0,1fr) 230px; filter:drop-shadow(0 24px 26px var(--shadow)); }
+/* Two independently masked pieces make the notches real cutouts. */
+.body-wrap { min-width:0; perspective:1600px; }
+.flipper { display:grid; transform-style:preserve-3d; transition:transform .85s cubic-bezier(.2,.75,.2,1); }
+.flipped .flipper { transform:rotateY(180deg); }
+.face { grid-area:1/1; min-width:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; background:var(--stock); border:1px solid var(--line); border-radius:14px 0 0 14px; position:relative; isolation:isolate; mask:radial-gradient(circle 13px at 100% 0,transparent 98%,#000) top / 100% 51% no-repeat,radial-gradient(circle 13px at 100% 100%,transparent 98%,#000) bottom / 100% 51% no-repeat; }
+.front { padding:30px 36px 25px; display:flex; flex-direction:column; } .back { transform:rotateY(180deg); padding:28px 36px; }
+.foil { position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:inherit; overflow:hidden; opacity:var(--foil-opacity); mix-blend-mode:overlay; }
+.foil::before { content:''; position:absolute; inset:-50%; background:conic-gradient(from var(--angle) at var(--mx) var(--my),#ff9259,#b895ff,#8ed0ff,#f5e7ba,#e895e0,#ff9259); transform:translate(calc((var(--mx) - 50%) * .2),calc((var(--my) - 50%) * .2)); }
+.foil::after { content:''; position:absolute; inset:0; background:repeating-linear-gradient(115deg,transparent 0 3px,#fff4 4px,transparent 5px 8px),linear-gradient(var(--angle),transparent 30%,#fff9 50%,transparent 70%); mix-blend-mode:color-dodge; }
+.print-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding-bottom:23px; border-bottom:1px solid var(--line); }
+.admit { background:var(--accent); color:#16140f; padding:9px 12px; font-family:'Unbounded',Arial,sans-serif; font-size:12px; font-weight:800; }
+.serial { font-size:10px; }
+.attendee { margin:28px 0 24px; } h1 { font-family:'Unbounded',Arial,sans-serif; font-size:clamp(32px,4.2vw,56px); font-weight:800; line-height:1.15; letter-spacing:-2.5px; margin:10px 0 0; overflow-wrap:normal; } h1 span { display:block; }
+.fields { display:grid; grid-template-columns:1fr 1fr; gap:21px 20px; margin:0; } .fields .tier { grid-column:1/-1; } dt { margin-bottom:7px; } dd { margin:0; font-size:14px; line-height:1.5; }
+.tier dd { font-size:15px; font-weight:600; }
+.access { margin-top:24px; margin-bottom:27px; } .skills { display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:10px 0 0; padding:0; }
+.skills li { padding:8px 10px; border:1px solid var(--ink); border-radius:2px; font-family:'JetBrains Mono',monospace; font-size:10px; box-shadow:inset 0 0 0 2px var(--stock),inset 0 0 0 3px var(--line); }
+.skills li:first-child { transform:rotate(-2deg); } .skills li:last-child { transform:rotate(2deg); }
+.print-bottom { border-top:1px solid var(--line); margin-top:auto; padding-top:17px; display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--muted); font-size:10px; }
+.nfc { display:flex; align-items:center; gap:7px; } .nfc svg { width:17px; }
+.stub-slot { position:relative; min-width:0; }
+.drag-handle { display:none; }
+.stub { height:100%; background:var(--stock); border:1px solid var(--line); border-left:0; border-radius:0 14px 14px 0; padding:30px 24px 24px; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; isolation:isolate; mask:radial-gradient(circle 13px at 0 0,transparent 98%,#000) top / 100% 51% no-repeat,radial-gradient(circle 13px at 0 100%,transparent 98%,#000) bottom / 100% 51% no-repeat; touch-action:pan-y; transform:translate(var(--drag-x,0px),var(--drag-y,0px)) rotate(var(--drag-r,0deg)); transition:transform .35s,opacity .35s; }
+.stub::before { content:''; position:absolute; left:0; top:18px; bottom:18px; border-left:1px dashed var(--muted); opacity:.65; }
+.stub .label { font-size:10px; } .stub-title { font-family:'Unbounded',Arial,sans-serif; font-size:25px; line-height:1.2; font-weight:800; margin:24px 0 10px; } .stub-name { font-size:11px; margin:0; }
+.barcode { width:100%; height:67px; margin:30px 0 10px; background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 12px,transparent 12px 14px,var(--ink) 14px 15px,transparent 15px 19px,var(--ink) 19px 22px,transparent 22px 25px,var(--ink) 25px 26px,transparent 26px 29px); }
+.stub .serial { font-size:10px; } .stub-spacer { flex:1; min-height:24px; } .stub-note { font-size:10px; line-height:1.6; color:var(--muted); margin:13px 0 0; }
+.tear { width:100%; min-height:44px; border:1px solid var(--accent); background:var(--accent); color:#16140f; border-radius:4px; font-size:11px; font-weight:700; }
+.tear:hover { transform:translateY(-2px); } .tear { transition:transform .2s; }
+.stub.detached { transform:translate(35px,100px) rotate(15deg); opacity:0; pointer-events:none; }
+.reprint-panel { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:14px; text-align:center; padding:20px; border:1px dashed var(--line); border-radius:0 14px 14px 0; } [hidden] { display:none !important; }
+.back-heading { display:flex; justify-content:space-between; align-items:center; gap:15px; border-bottom:1px solid var(--line); padding-bottom:18px; }
+.back h2 { font-family:'Unbounded',Arial,sans-serif; font-size:21px; margin:0; letter-spacing:-.8px; }
+.stats { margin:20px 0; padding:0; list-style:none; } .stats li { display:grid; grid-template-columns:90px 1fr; gap:15px; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--line); font-size:12px; line-height:1.5; } .stats strong { color:var(--stat-ink); font-size:21px; letter-spacing:-.8px; } .stats .word { color:var(--ink); font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0; }
+.socials { display:flex; gap:24px; } .socials a { min-height:44px; display:inline-flex; align-items:center; gap:12px; font-size:12px; border-bottom:1px solid var(--muted); } .socials a:hover { border-color:var(--accent); text-decoration:underline; text-underline-offset:4px; }
+.controls { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:18px; margin-top:26px; }
+.contact { display:flex; align-items:center; gap:10px; } .control { min-height:44px; padding:10px 14px; border:1px solid var(--line); background:var(--bg); border-radius:5px; display:inline-flex; gap:10px; align-items:center; justify-content:center; font-size:11px; } .control:hover { border-color:var(--accent); } .flip { background:var(--ink); color:var(--bg); border-color:var(--ink); } .copy { padding:10px 12px; }
+.context { margin:24px 0 0; font-size:11px; color:var(--muted); line-height:1.8; max-width:640px; } .context strong { color:var(--ink); font-weight:400; }
+.page-footer { color:var(--muted); font-size:10px; border-top:1px solid var(--line); padding-top:18px; }
+.toast { position:fixed; bottom:24px; left:50%; transform:translate(-50%,10px); opacity:0; pointer-events:none; z-index:10; background:var(--ink); color:var(--bg); padding:14px 20px; border-radius:6px; font-size:12px; max-width:calc(100% - 32px); width:max-content; transition:opacity .2s,transform .2s; } .toast.visible { opacity:1; transform:translate(-50%,0); }
+/* Only the signature reveal animates a mask; other motion uses transforms/opacity. */
+::view-transition-old(root),::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+::view-transition-old(root) { z-index:1; } ::view-transition-new(root) { z-index:2; mask-image:var(--wave); mask-repeat:no-repeat; mask-position:var(--tx) var(--ty); mask-size:0px 0px; }
+@keyframes twinkle { to { opacity:.25; } } @keyframes shimmer { from { transform:translate(-10%,-8%) rotate(-12deg); } to { transform:translate(10%,8%) rotate(12deg); } }
+@media (hover:none),(pointer:coarse) { .tilt { transform:none; } .foil::before { animation:shimmer 12s ease-in-out infinite alternate; } }
+@media (max-width:900px) { .page { padding:26px 28px; } .ticket { grid-template-columns:minmax(0,1fr) 190px; } .front,.back { padding:25px; } .stub { padding:25px 18px; } h1 { font-size:38px; letter-spacing:-2px; } .fields { grid-template-columns:1fr; gap:16px; } .stub-title { font-size:22px; } .stats li { grid-template-columns:80px 1fr; font-size:12px; gap:10px; } }
+@media (max-width:600px) {
+.page { padding:22px 18px; } .brand { font-size:12px; } .header-right .label { display:none; } main { padding:36px 0; }  .intro p { font-size:10px; }
+.ticket { grid-template-columns:1fr; } .tilt { transform:none !important; } .front,.back { padding:23px; }
+.face { border-radius:12px 12px 0 0; mask:radial-gradient(circle 12px at 0 100%,transparent 98%,#000) left / 51% 100% no-repeat,radial-gradient(circle 12px at 100% 100%,transparent 98%,#000) right / 51% 100% no-repeat; }
+h1 { font-size:33px; letter-spacing:-1.8px; } .attendee { margin-top:25px; } .fields { gap:16px; } .skills { gap:6px; } .skills li { font-size:10px; padding:8px; } .serial { font-size:10px; } .admit { font-size:10px; padding:8px 9px; } .print-bottom { font-size:10px; }
+.stub { border-left:1px solid var(--line); border-top:0; border-radius:0 0 12px 12px; display:grid; grid-template-columns:1fr 1fr; column-gap:18px; text-align:left; align-items:center; padding:24px; mask:radial-gradient(circle 12px at 0 0,transparent 98%,#000) left / 51% 100% no-repeat,radial-gradient(circle 12px at 100% 0,transparent 98%,#000) right / 51% 100% no-repeat; touch-action:pan-y; }
+.stub::before { left:18px; right:18px; top:0; bottom:auto; border-left:0; border-top:1px dashed var(--muted); } .stub-title { font-size:19px; margin:9px 0; } .stub-name { font-size:11px; } .stub-spacer { display:none; } .stub .barcode { grid-column:2; grid-row:1/3; height:58px; margin:0; } .stub>.serial { grid-column:2; grid-row:3; align-self:center; margin-top:0; font-size:10px; text-align:center; } .drag-handle { display:grid; grid-column:1/-1; place-items:center; min-height:44px; margin-top:12px; border:1px dashed var(--line); border-radius:4px; color:var(--muted); font-size:11px; touch-action:none; user-select:none; } .stub .tear { grid-column:1/-1; margin-top:8px; } .stub-note { grid-column:1/-1; text-align:center; margin:9px 0 0; font-size:10px; }
+.stub.detached { transform:translate(15px,65px) rotate(8deg); } .reprint-panel { border-radius:0 0 12px 12px; }
+.controls { gap:10px; } .contact { gap:7px; } .control { font-size:11px; padding:10px; } .copy { min-width:44px; } .context { font-size:10px; } .page-footer { font-size:10px; gap:12px; } .back h2 { font-size:18px; } .stats li { padding:12px 0; font-size:12px; } .stats strong { font-size:20px; }
+}
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } .tilt { transform:none !important; } }
+</style>
+</head>
+<body>
+<div class="page">
+<header class="header"><a class="brand" href="#profile"><span class="brand-mark" aria-hidden="true"></span>ADMIT ONE</a><div class="header-right"><span class="label">Day / night</span><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"><span class="horizon" aria-hidden="true"><span class="day-sky"></span><span class="stars"><i></i><i></i><i></i></span><span class="sun"></span><span class="moon"></span></span></button></div></header>
+<main id="profile">
+<div class="intro"><p class="mono">Developer profile</p></div>
+<section class="stage" aria-label="Priyanshu Mallick's profile ticket">
+<div class="tilt"><div class="ticket">
+<div class="body-wrap"><div class="flipper">
+<article class="face front" aria-labelledby="name"><div class="foil" aria-hidden="true"></div>
+<div class="print-head"><span class="admit">ADMIT ONE</span><span class="serial mono">PM-2026-0001</span></div>
+<div class="attendee"><span class="label">Attendee</span><h1 id="name">Priyanshu <span>Mallick</span></h1></div>
+<dl class="fields"><div class="tier"><dt>Tier</dt><dd>Software Development Engineer</dd></div><div><dt>Track</dt><dd>Mobile &amp; Full-Stack</dd></div><div><dt>Venue</dt><dd>Bengaluru, IN</dd></div></dl>
+<div class="access"><span class="label">Access</span><ul class="skills" aria-label="Technical skills"><li>Flutter</li><li>React / Next.js</li><li>FastAPI</li></ul></div>
+<div class="print-bottom mono"><span class="nfc"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8a6 6 0 0 1 0 8m4-11a10 10 0 0 1 0 14m4-17a14 14 0 0 1 0 20"/></svg>Ticketing + NFC check-in</span><span>01 / 02</span></div>
+</article>
+<article class="face back" aria-labelledby="stats-title" inert aria-hidden="true"><div class="foil" aria-hidden="true"></div><div class="back-heading"><h2 id="stats-title">Event stats</h2><span class="serial mono">02 / 02</span></div>
+<ul class="stats"><li><strong>200K+</strong><span>users served across Android, iOS and web</span></li><li><strong>+6%</strong><span>ticketed event sales within 21 days of launch</span></li><li><strong>70%</strong><span>faster event check-in (NFC/OTP)</span></li><li><strong>98%</strong><span>smaller on-device media cache</span></li><li><strong class="word">OPEN SOURCE</strong><span>Flutter video trimmer used in production</span></li><li><strong>500+</strong><span>organic Play Store downloads — PM Captions</span></li><li><strong class="word">WINNER</strong><span>Hackfest 2024 (IIIT Bangalore) and Hack-O-12 2024</span></li></ul>
+<nav class="socials" aria-label="Social profiles"><a href="https://github.com/Priyanshu-Mallick" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub ↗</a><a href="https://linkedin.com/in/priyanshu-mallick" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn ↗</a></nav>
+</article></div></div>
+<div class="stub-slot"><aside class="stub" aria-label="Detachable contact stub"><div class="foil" aria-hidden="true"></div><span class="label">Keep this part</span><p class="stub-title">CONTACT<br>PASS</p><p class="stub-name">Priyanshu Mallick</p><div class="barcode" aria-hidden="true"></div><span class="serial mono">PM-2026-0001</span><div class="stub-spacer"></div><div class="drag-handle" aria-hidden="true">↕ Drag here to detach</div><button class="tear" type="button">Tear stub ↓</button><p class="stub-note mono">Download contact · .vcf</p></aside><div class="reprint-panel" hidden><span class="mono">Contact pass detached</span><button class="control reprint" type="button">↻ Reprint stub</button></div></div>
+</div></div>
+<div class="controls"><button class="control flip" type="button" aria-label="Flip ticket to event stats" aria-pressed="false">↔ <span>Flip ticket</span></button><div class="contact"><a class="control" href="mailto:priyanshumallick123456@gmail.com">Email Priyanshu ↗</a><button class="control copy" type="button" aria-label="Copy email address"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div></div>
+<p class="context">Why a ticket? <strong>I built a multi-tier ticketing and NFC check-in system for a 200K+ user platform.</strong></p>
+</section>
+</main>
+<footer class="page-footer mono"><span>© <span id="year">2026</span> Priyanshu Mallick</span></footer>
+</div>
+<div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const root = document.documentElement;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const precise = matchMedia('(hover: hover) and (pointer: fine)');
+const mobile = matchMedia('(max-width: 600px)');
+const system = matchMedia('(prefers-color-scheme: dark)');
+const email = 'priyanshumallick123456@gmail.com';
+let preference = false, themeBusy = false, transition;
+try { preference = ['light','dark'].includes(localStorage.getItem('profile-theme')); } catch {}
+function syncTheme() { $('.theme-toggle').setAttribute('aria-pressed', String(root.dataset.theme === 'dark')); $('meta[name="theme-color"]').content = root.dataset.theme === 'dark' ? '#0A0B12' : '#F1ECE2'; }
+function setTheme(theme, persist=false) { root.dataset.theme = theme; if (persist) { preference = true; try { localStorage.setItem('profile-theme',theme); } catch {} } syncTheme(); }
+syncTheme();
+system.addEventListener('change', () => { if (!preference && !themeBusy) setTheme(system.matches ? 'dark' : 'light'); });
+// A wavy SVG silhouette masks the incoming root snapshot, centered on the toggle.
+const blob = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="white" d="M50 7C64 0 68 13 80 15S91 31 92 42 100 60 88 71 78 88 64 88 45 100 32 89 12 85 10 69 0 49 10 35 14 16 29 14 38 3 50 7Z"/></svg>`;
+root.style.setProperty('--wave', `url("data:image/svg+xml,${encodeURIComponent(blob)}")`);
+async function toggleTheme() {
+ if (themeBusy) return;
+ const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+ if (motion.matches || !document.startViewTransition) { setTheme(next,true); return; }
+ themeBusy = true; $('.theme-toggle').setAttribute('aria-disabled','true');
+ const r = $('.theme-toggle').getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
+ root.style.setProperty('--tx',`${x}px`); root.style.setProperty('--ty',`${y}px`);
+ let committed=false;
+ const commit=()=>{ if (!committed) { committed=true; setTheme(next,true); } };
+ try {
+  transition=document.startViewTransition(commit);
+  await transition.ready;
+  const size=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*3.2;
+  const animation=root.animate([{maskSize:'0px 0px',maskPosition:`${x}px ${y}px`},{maskSize:`${size}px ${size}px`,maskPosition:`${x-size/2}px ${y-size/2}px`}],{duration:mobile.matches?700:1000,easing:'cubic-bezier(.2,.65,.25,1)',fill:'forwards',pseudoElement:'::view-transition-new(root)'});
+  await animation.finished;
+  await transition.finished;
+ } catch { transition?.skipTransition(); commit(); }
+ finally { transition=null; themeBusy=false; $('.theme-toggle').removeAttribute('aria-disabled'); }
+}
+$('.theme-toggle').addEventListener('click',toggleTheme);
+motion.addEventListener('change',()=>{ if(motion.matches)transition?.skipTransition(); resetTilt(); });
+window.addEventListener('resize',()=>transition?.skipTransition());
+
+// Native button gives Enter/Space behavior without making links inside the card buttons.
+let flipped=false;
+function flipTicket() {
+ flipped=!flipped; $('.body-wrap').classList.toggle('flipped',flipped);
+ $('.front').inert=flipped; $('.back').inert=!flipped;
+ $('.front').setAttribute('aria-hidden',String(flipped)); $('.back').setAttribute('aria-hidden',String(!flipped));
+ $('.flip').setAttribute('aria-pressed',String(flipped)); $('.flip').setAttribute('aria-label',flipped?'Flip ticket to attendee details':'Flip ticket to event stats');
+ $('.flip span').textContent=flipped?'View attendee':'Flip ticket';
+}
+$('.flip').addEventListener('click',flipTicket);
+$('.body-wrap').addEventListener('click',e=>{ if(!e.target.closest('a,button') && !getSelection().toString()) flipTicket(); });
+
+let pointerFrame=0, pointerX=0, pointerY=0;
+function resetTilt() { cancelAnimationFrame(pointerFrame); pointerFrame=0; ['--rx','--ry','--mx','--my','--angle'].forEach(p=>$('.tilt').style.removeProperty(p)); }
+$('.tilt').addEventListener('pointermove',e=>{
+ if(!precise.matches || mobile.matches || motion.matches || drag) return;
+ pointerX=e.clientX; pointerY=e.clientY;
+ if(pointerFrame) return;
+ pointerFrame=requestAnimationFrame(()=>{ pointerFrame=0; const b=$('.stage').getBoundingClientRect(); const px=Math.max(0,Math.min(1,(pointerX-b.left)/b.width)),py=Math.max(0,Math.min(1,(pointerY-b.top)/$('.ticket').offsetHeight)); const s=$('.tilt').style; s.setProperty('--rx',`${(0.5-py)*12}deg`);s.setProperty('--ry',`${(px-0.5)*12}deg`);s.setProperty('--mx',`${px*100}%`);s.setProperty('--my',`${py*100}%`);s.setProperty('--angle',`${90+px*180}deg`); });
+});
+$('.tilt').addEventListener('pointerleave',resetTilt); precise.addEventListener('change',resetTilt); mobile.addEventListener('change',resetTilt);
+
+let toastTimer;
+function notify(text) { clearTimeout(toastTimer); $('.toast').textContent=text; $('.toast').classList.add('visible'); toastTimer=setTimeout(()=>{ $('.toast').classList.remove('visible'); $('.toast').textContent=''; },4000); }
+function fallbackCopy() { const input=document.createElement('textarea'),active=document.activeElement; input.value=email;input.readOnly=true;input.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(input);try { input.select();return document.execCommand('copy'); } finally { input.remove();active?.focus({preventScroll:true}); } }
+$('.copy').addEventListener('click',async()=>{try {let copied=false;if(navigator.clipboard && isSecureContext)try {await navigator.clipboard.writeText(email);copied=true;}catch{} if(!copied && !fallbackCopy())throw Error();notify('Email address copied.');}catch{notify('Copy unavailable. Use Email Priyanshu to get in touch.');}});
+
+// vCard 3.0 uses CRLF and escaped property values; no external service receives data.
+function downloadContact() {
+ const vcard=['BEGIN:VCARD','VERSION:3.0','N:Mallick;Priyanshu;;;','FN:Priyanshu Mallick','TITLE:Software Development Engineer',`EMAIL;TYPE=INTERNET:${email}`,'URL:https://github.com/Priyanshu-Mallick','URL:https://linkedin.com/in/priyanshu-mallick','END:VCARD',''].join('\r\n');
+ const url=URL.createObjectURL(new Blob([vcard],{type:'text/vcard;charset=utf-8'})); const link=document.createElement('a');link.href=url;link.download='Priyanshu-Mallick.vcf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+let detached=false,drag=null;
+const stub=$('.stub');
+function tearStub() { if(detached)return; downloadContact();detached=true;stub.classList.add('detached');stub.inert=true;stub.setAttribute('aria-hidden','true');$('.reprint-panel').hidden=false;$('.reprint').focus({preventScroll:true});notify('Contact pass downloaded. Reprint to restore the stub.'); }
+$('.tear').addEventListener('click',tearStub);
+$('.reprint').addEventListener('click',()=>{detached=false;stub.classList.remove('detached');stub.style.cssText='';stub.inert=false;stub.removeAttribute('aria-hidden');$('.reprint-panel').hidden=true;$('.tear').focus({preventScroll:true});});
+function clearDrag() { drag=null;stub.style.removeProperty('--drag-x');stub.style.removeProperty('--drag-y');stub.style.removeProperty('--drag-r'); }
+stub.addEventListener('pointerdown',e=>{if(detached||e.button!==0||e.target.closest('button')||((e.pointerType==='touch'||e.pointerType==='pen')&&mobile.matches&&!e.target.closest('.drag-handle')))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0,vertical:mobile.matches};stub.setPointerCapture(e.pointerId);resetTilt();});
+stub.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const d=Math.max(0,drag.vertical?e.clientY-drag.y:e.clientX-drag.x);drag.distance=d;stub.style.setProperty(drag.vertical?'--drag-y':'--drag-x',`${Math.min(d,120)}px`);stub.style.setProperty('--drag-r',`${Math.min(d/20,6)}deg`);});
+stub.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;const tear=drag.distance>65;clearDrag();stub.releasePointerCapture(e.pointerId);if(tear)tearStub();});
+stub.addEventListener('pointercancel',clearDrag);stub.addEventListener('lostpointercapture',clearDrag);
+$('#year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
