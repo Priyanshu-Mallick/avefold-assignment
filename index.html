@@ -126,7 +126,7 @@ h1 { font-size:33px; letter-spacing:-1.8px; } .attendee { margin-top:25px; } .fi
 </article>
 <article class="face back" aria-labelledby="stats-title" inert aria-hidden="true"><div class="foil" aria-hidden="true"></div><div class="back-heading"><h2 id="stats-title">Event stats</h2><span class="serial mono">02 / 02</span></div>
 <ul class="stats"><li><strong>200K+</strong><span>users served across Android, iOS and web</span></li><li><strong>+6%</strong><span>ticketed event sales within 21 days of launch</span></li><li><strong>70%</strong><span>faster event check-in (NFC/OTP)</span></li><li><strong>98%</strong><span>smaller on-device media cache</span></li><li><strong class="word">OPEN SOURCE</strong><span>Flutter video trimmer used in production</span></li><li><strong>500+</strong><span>organic Play Store downloads — PM Captions</span></li><li><strong class="word">WINNER</strong><span>Hackfest 2024 (IIIT Bangalore) and Hack-O-12 2024</span></li></ul>
-<nav class="socials" aria-label="Social profiles"><a href="https://github.com/Priyanshu-Mallick" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub ↗</a><a href="https://linkedin.com/in/priyanshu-mallick" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn ↗</a></nav>
+<nav class="socials" aria-label="Social profiles"><a href="https://github.com/Priyanshu-Mallick" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub ↗</a><a href="https://www.linkedin.com/in/priyanshu-mallick-894302221/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn ↗</a></nav>
 </article></div></div>
 <div class="stub-slot"><aside class="stub" aria-label="Detachable contact stub"><div class="foil" aria-hidden="true"></div><span class="label">Keep this part</span><p class="stub-title">CONTACT<br>PASS</p><p class="stub-name">Priyanshu Mallick</p><div class="barcode" aria-hidden="true"></div><span class="serial mono">PM-2026-0001</span><div class="stub-spacer"></div><div class="drag-handle" aria-hidden="true">↕ Drag here to detach</div><button class="tear" type="button">Tear stub ↓</button><p class="stub-note mono">Download contact · .vcf</p></aside><div class="reprint-panel" hidden><span class="mono">Contact pass detached</span><button class="control reprint" type="button">↻ Reprint stub</button></div></div>
 </div></div>
@@ -208,7 +208,7 @@ $('.copy').addEventListener('click',async()=>{try {let copied=false;if(navigator
 
 // vCard 3.0 uses CRLF and escaped property values; no external service receives data.
 function downloadContact() {
- const vcard=['BEGIN:VCARD','VERSION:3.0','N:Mallick;Priyanshu;;;','FN:Priyanshu Mallick','TITLE:Software Development Engineer',`EMAIL;TYPE=INTERNET:${email}`,'URL:https://github.com/Priyanshu-Mallick','URL:https://linkedin.com/in/priyanshu-mallick','END:VCARD',''].join('\r\n');
+ const vcard=['BEGIN:VCARD','VERSION:3.0','N:Mallick;Priyanshu;;;','FN:Priyanshu Mallick','TITLE:Software Development Engineer',`EMAIL;TYPE=INTERNET:${email}`,'URL:https://github.com/Priyanshu-Mallick','URL:https://www.linkedin.com/in/priyanshu-mallick-894302221/','END:VCARD',''].join('\r\n');
  const url=URL.createObjectURL(new Blob([vcard],{type:'text/vcard;charset=utf-8'})); const link=document.createElement('a');link.href=url;link.download='Priyanshu-Mallick.vcf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 let detached=false,drag=null;
